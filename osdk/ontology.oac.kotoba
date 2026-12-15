@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kuni-umi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kuniumideployment.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kuni-umi")
+  (:iri-base "https://itonami.cloud/ns/kuni-umi-deployment#")
+
+  (class :kuni-umi-deployment/SiteSurvey
+    (:extends [:kotoba/Resource])
+    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
+    (:primary-key :kuni-umi-deployment/entityId)
+    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/siteName :kuni-umi-deployment/surveyDate :kuni-umi-deployment/terrainClassification :kuni-umi-deployment/soilStabilityIndex :kuni-umi-deployment/jurisdictionCode :kuni-umi-deployment/surveyComplete])
+    (:invariant "A SiteSurvey must carry a jurisdictionCode that matches an eligible jurisdiction before a DeploymentPlan can be proposed.")
+    (:meaning "governance"))
+
+  (class :kuni-umi-deployment/DeploymentPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
+    (:primary-key :kuni-umi-deployment/entityId)
+    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/planVersion :kuni-umi-deployment/proposedStartDate :kuni-umi-deployment/estimatedDurationDays :kuni-umi-deployment/robotFleetId :kuni-umi-deployment/proportionalityScore :kuni-umi-deployment/planApproved])
+    (:invariant "A DeploymentPlan's proportionalityScore must exceed the configured threshold before planApproved can be set to true.")
+    (:meaning "validation"))
+
+  (class :kuni-umi-deployment/ConstructionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
+    (:primary-key :kuni-umi-deployment/entityId)
+    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/phaseName :kuni-umi-deployment/progressPercent :kuni-umi-deployment/lastUpdateTimestamp :kuni-umi-deployment/robotActivityLog :kuni-umi-deployment/qualityGatePassed])
+    (:invariant "A CommissioningRecord must have a counterpartyClassification assigned before commissioningComplete can be set to true.")
+    (:meaning "governance"))
+
+  (class :kuni-umi-deployment/CommissioningRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
+    (:primary-key :kuni-umi-deployment/entityId)
+    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/plcDeviceId :kuni-umi-deployment/commissioningDate :kuni-umi-deployment/operationalReadinessScore :kuni-umi-deployment/counterpartyClassification :kuni-umi-deployment/commissioningComplete])
+    (:invariant "An AuditWitness record must contain a valid witnessSignature and evidenceHash before attestationVerified can be set to true.")
+    (:meaning "evidence"))
+
+  (class :kuni-umi-deployment/AuditWitness
+    (:extends [:kotoba/Resource])
+    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
+    (:primary-key :kuni-umi-deployment/entityId)
+    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/auditEventTimestamp :kuni-umi-deployment/witnessSignature :kuni-umi-deployment/complianceStatus :kuni-umi-deployment/evidenceHash :kuni-umi-deployment/attestationVerified])
+    (:invariant "A DeploymentPlan cannot transition to planApproved=true unless its linked SiteSurvey has surveyComplete=true.")
+    (:meaning "lifecycle"))
+
+  (class :kuni-umi-deployment/DecommissionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
+    (:primary-key :kuni-umi-deployment/entityId)
+    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/decommissionDate :kuni-umi-deployment/assetRecoveryPercent :kuni-umi-deployment/siteRestorationComplete :kuni-umi-deployment/disposalMethod])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record documenting the decommissioning of a deployment site, including asset recovery and site restoration."))
+
+  (relation :kuni-umi-deployment/siteSurveyToDeploymentPlan
+    (:from :kuni-umi-deployment/SiteSurvey)
+    (:to :kuni-umi-deployment/DeploymentPlan)
+    (:foreign-key :kuni-umi-deployment/entityId))
+
+  (relation :kuni-umi-deployment/deploymentPlanToConstructionRecord
+    (:from :kuni-umi-deployment/DeploymentPlan)
+    (:to :kuni-umi-deployment/ConstructionRecord)
+    (:foreign-key :kuni-umi-deployment/entityId))
+
+  (relation :kuni-umi-deployment/constructionRecordToCommissioningRecord
+    (:from :kuni-umi-deployment/ConstructionRecord)
+    (:to :kuni-umi-deployment/CommissioningRecord)
+    (:foreign-key :kuni-umi-deployment/entityId))
+
+  (relation :kuni-umi-deployment/commissioningRecordToAuditWitness
+    (:from :kuni-umi-deployment/CommissioningRecord)
+    (:to :kuni-umi-deployment/AuditWitness)
+    (:foreign-key :kuni-umi-deployment/entityId))
+
+  (relation :kuni-umi-deployment/commissioningRecordToDecommissionRecord
+    (:from :kuni-umi-deployment/CommissioningRecord)
+    (:to :kuni-umi-deployment/DecommissionRecord)
+    (:foreign-key :kuni-umi-deployment/entityId))
+
+  (action :kuni-umi-deployment/submit-site-survey
+    (:target :kuni-umi-deployment/SiteSurvey)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new site survey record with terrain, soil, and jurisdiction data for a deployment site."))
+
+  (action :kuni-umi-deployment/propose-deployment-plan
+    (:target :kuni-umi-deployment/DeploymentPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new deployment plan proposal linking to a site survey, specifying fleet assignment and timeline."))
+
+  (action :kuni-umi-deployment/record-construction-progress
+    (:target :kuni-umi-deployment/ConstructionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update or create a construction progress record for a deployment plan, tracking phase completion."))
+
+  (action :kuni-umi-deployment/commission-deployment
+    (:target :kuni-umi-deployment/CommissioningRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate the commissioning hand-off for a completed construction record, including PLC integration."))
+
+  (action :kuni-umi-deployment/record-physical-audit-event
+    (:target :kuni-umi-deployment/AuditWitness)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an immutable audit witness event with cryptographic attestation for a deployment artifact."))
+
+  (action :kuni-umi-deployment/initiate-decommission
+    (:target :kuni-umi-deployment/DecommissionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Begin the decommissioning process for a commissioned deployment, tracking asset recovery."))
+
+)
