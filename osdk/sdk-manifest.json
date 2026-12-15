@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kuni-umi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKuniUmi",
+  "ontologySha256": "edc9f7683e2f33534820a8c480bb47a740c8668b71613f1c87490b2c8cf550ee",
+  "ontologyMetadataSha256": "5cb170fff09142c83a02411882ea23ff6e6ff92ce5230503e9145d6da0b056ae",
+  "sdkTreeSha256": "7cf683a9c43b0faa54ec0d3442589d3e5a37a5fec85712e6386afc3df86989b9",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "854a55329e799060e3ad817cb853a2bf3ee6a002676210bb2866e54f4fb34d93"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c7acdfe6a24a2bf543fffb065da07780ee8fff833aca80cfa0fad54fec5593d4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "446bf3935f9811cbe07af75604a9215561cd9c98e47a5cae15aba644dcdb5e42"
+    },
+    {
+      "path": "sdk/ontology/actions/commissionDeployment.ts",
+      "sha256": "4138d891009ddb7ecbe9b343605c358b61d3e4c8e462cb4c55ece0af8a18e784"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateDecommission.ts",
+      "sha256": "2e7ca42cbfc7781d625d374e6a78ca5e9eb072fcbf98053e17bc615ed72919fe"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeDeploymentPlan.ts",
+      "sha256": "47cf34ab8e2ebfce6d6bc8f9bb5a9a969ff45af3906d21a74eb75980dcefb432"
+    },
+    {
+      "path": "sdk/ontology/actions/recordConstructionProgress.ts",
+      "sha256": "d8a88743cf0bc153d701b33a782331e8daae48188d00c15f79d8e1c44f37d716"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPhysicalAuditEvent.ts",
+      "sha256": "e1b79148f2b0fab9990d89fc4a240818d68c154ca5dabe51592a04398a02ab3a"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSiteSurvey.ts",
+      "sha256": "1d598aa16fccabe7cdab230581c733336feca87e4e7df78d1132434c0243e4f7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "33b76ff2dafa8e1c076ad4379ecd03560c1d75aa6550d962cad539252409a251"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9b7e94624ef08412643e1230b8bfd94e113ee70050b0c859f14ec5a76eff6a5e"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditWitness.ts",
+      "sha256": "afa612a25eaff52e261743cc5e76012da058a82e01ec44a20a274a61bd2b3b1c"
+    },
+    {
+      "path": "sdk/ontology/objects/CommissioningRecord.ts",
+      "sha256": "b6472002ced1a84bab4396c6a65fa6d1bded9215dc91f39df7a0ffd7427013ca"
+    },
+    {
+      "path": "sdk/ontology/objects/ConstructionRecord.ts",
+      "sha256": "c5da175c5c725b61fce63d5a2e40001f9623e74d469e0b4a1e9c860ae9bea67d"
+    },
+    {
+      "path": "sdk/ontology/objects/DecommissionRecord.ts",
+      "sha256": "2ea2eeace063a9ab7f76921f12d31c42e2863faa7ba171617dda2fbca019fbce"
+    },
+    {
+      "path": "sdk/ontology/objects/DeploymentPlan.ts",
+      "sha256": "afd16b019447deaa59a596e4fbf3902768a82c844bd7597bda9929827e0a22ff"
+    },
+    {
+      "path": "sdk/ontology/objects/SiteSurvey.ts",
+      "sha256": "2eafea63024bd19038956c01ba0a1cee9f4e19ab181425663872e66a20b78107"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
