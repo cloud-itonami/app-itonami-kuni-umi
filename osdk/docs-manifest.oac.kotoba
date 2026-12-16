@@ -1,0 +1,84 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kuni-umi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kuniumiplanetaryinfrafleet.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kuni-umi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 12)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2965)
+    (:md/sha256 "90d7a7debd71eefe0d9c42d73a9a7e8c3eb963c0a8faa0f3591965c7dea30623"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7012)
+    (:md/sha256 "dcec68a3375cadb75b1d3176719a622810f4db354f9c844bb11487556a81970d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "cells/audit_witness/README.md")
+    (:md/role :readme)
+    (:md/bytes 2372)
+    (:md/sha256 "633b99525e8cad31086b8a16cdbfe1ccd3733f1301a37afaf87e362c7fcbd4bc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "cells/commissioning/README.md")
+    (:md/role :readme)
+    (:md/bytes 2453)
+    (:md/sha256 "ac6eb97bdf1735932bab401e49b14f2009375f7ecdafda43f8a0e0e4e6909249"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "cells/construction_orchestration/README.md")
+    (:md/role :readme)
+    (:md/bytes 2476)
+    (:md/sha256 "2e1de354ed3bf7571fbdc327429cb0c07efe815d82449709224e0a402b80e28d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "cells/decommission/README.md")
+    (:md/role :readme)
+    (:md/bytes 2489)
+    (:md/sha256 "527a572e35367f3913bc523a1e6c0e883f5a8804f0b14346362a46e5e2eeeb7c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "cells/deployment_planning/README.md")
+    (:md/role :readme)
+    (:md/bytes 2467)
+    (:md/sha256 "4d6695ecf9151761366c8e5a6a5078e9936128e9b7d0aa1da7a6b92fecc3f4dc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "cells/site_survey/README.md")
+    (:md/role :readme)
+    (:md/bytes 1562)
+    (:md/sha256 "7735045f23c9fb8bcbaa3f5dbb7e45b04c29b6151289f3cab1277e3a505b7b13"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "dmn/counterparty-classification.md")
+    (:md/role :doc)
+    (:md/bytes 2086)
+    (:md/sha256 "662681f9072cd0e627b3bfd194dbf0c2399610d13fb285bd56e601f7731e572d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "dmn/jurisdiction-eligibility.md")
+    (:md/role :doc)
+    (:md/bytes 3119)
+    (:md/sha256 "f4f69406207ffa5968369b08ec34d5a30870e24250f9e27087a45524b45e0d83"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "dmn/proportionality-check.md")
+    (:md/role :doc)
+    (:md/bytes 2084)
+    (:md/sha256 "66e2cd9860f85e8c4ff7f4bd93ada2941c16c5bde9ff951250e5177a0d7a4cce"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "robotics/kami-bridge/README.md")
+    (:md/role :readme)
+    (:md/bytes 1276)
+    (:md/sha256 "44d8febc80e2abb5a06bdd460f918c677ba595f7c6e871e8e4a18448567501fe"))
+
+)

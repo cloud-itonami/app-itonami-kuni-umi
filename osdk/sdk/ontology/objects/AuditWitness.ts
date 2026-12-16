@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CommissioningRecord } from './CommissioningRecord.js';
+import type { SiteSurvey } from './SiteSurvey.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,27 @@ import type {
 
 export namespace AuditWitness {
   export type PropertyKeys =
-    | 'attestationVerified'
     | 'auditEventTimestamp'
-    | 'complianceStatus'
+    | 'canonicalTargetId'
+    | 'chainOfCustodyDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidenceHash'
+    | 'eventCategory'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tamperDetected'
     | 'updatedAt'
     | 'validationDigest'
     | 'witnessSignature';
 
   export interface Links {
-    readonly witnessedRecord: $SingleLinkAccessor<CommissioningRecord>;
+    readonly siteSurveys: SiteSurvey.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'AttestationVerified'
-     */
-    readonly attestationVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +47,15 @@ export namespace AuditWitness {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChainOfCustodyDigest'
+     */
+    readonly chainOfCustodyDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +77,9 @@ export namespace AuditWitness {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceHash'
+     *   display name: 'EventCategory'
      */
-    readonly evidenceHash: $PropType['string'] | undefined;
+    readonly eventCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,6 +92,24 @@ export namespace AuditWitness {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TamperDetected'
+     */
+    readonly tamperDetected: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface AuditWitness extends $ObjectTypeDefinition {
     strictProps: AuditWitness.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AuditWitness';
-    description: 'An immutable audit witness event capturing physical audit observations, attestations, and compliance evidence.';
-    displayName: 'Audit Witness Record';
+    description: 'Immutable audit trail record capturing physical audit events across the deployment lifecycle.';
+    displayName: 'Audit Witness';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +167,18 @@ export interface AuditWitness extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      witnessedRecord: $ObjectMetadata.Link<CommissioningRecord, false>;
+      siteSurveys: $ObjectMetadata.Link<SiteSurvey, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AttestationVerified'
-       */
-      attestationVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +188,15 @@ export interface AuditWitness extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChainOfCustodyDigest'
+       */
+      chainOfCustodyDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +218,9 @@ export interface AuditWitness extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceHash'
+       *   display name: 'EventCategory'
        */
-      evidenceHash: $PropertyDef<'string', 'nullable', 'single'>;
+      eventCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,6 +233,24 @@ export interface AuditWitness extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TamperDetected'
+       */
+      tamperDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

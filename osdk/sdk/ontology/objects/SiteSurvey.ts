@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DeploymentPlan } from './DeploymentPlan.js';
+import type { AuditWitness } from './AuditWitness.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +20,37 @@ import type {
 
 export namespace SiteSurvey {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionCode'
+    | 'jurisdictionEligible'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resourceAvailabilityScore'
     | 'siteName'
-    | 'soilStabilityIndex'
-    | 'surveyComplete'
-    | 'surveyDate'
-    | 'terrainClassification'
+    | 'surveyorId'
+    | 'surveyTimestamp'
+    | 'terrainGrade'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly coveringAuditWitness: $SingleLinkAccessor<AuditWitness>;
     readonly deploymentPlans: DeploymentPlan.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +84,27 @@ export namespace SiteSurvey {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'JurisdictionEligible'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly jurisdictionEligible: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResourceAvailabilityScore'
+     */
+    readonly resourceAvailabilityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +114,21 @@ export namespace SiteSurvey {
     /**
      *   property status: active
      *
-     *   display name: 'SoilStabilityIndex'
+     *   display name: 'SurveyorId'
      */
-    readonly soilStabilityIndex: $PropType['double'] | undefined;
+    readonly surveyorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyComplete'
+     *   display name: 'SurveyTimestamp'
      */
-    readonly surveyComplete: $PropType['boolean'] | undefined;
+    readonly surveyTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyDate'
+     *   display name: 'TerrainGrade'
      */
-    readonly surveyDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TerrainClassification'
-     */
-    readonly terrainClassification: $PropType['string'] | undefined;
+    readonly terrainGrade: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +171,8 @@ export interface SiteSurvey extends $ObjectTypeDefinition {
     strictProps: SiteSurvey.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SiteSurvey';
-    description: 'A geological and environmental survey of a deployment site, capturing terrain, soil, and infrastructure-readiness data.';
-    displayName: 'Site Survey Record';
+    description: 'Physical survey record of a deployment site including terrain, jurisdiction eligibility, and resource availability assessments.';
+    displayName: 'Site Survey';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +180,27 @@ export interface SiteSurvey extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      coveringAuditWitness: $ObjectMetadata.Link<AuditWitness, false>;
       deploymentPlans: $ObjectMetadata.Link<DeploymentPlan, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,9 +234,27 @@ export interface SiteSurvey extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'JurisdictionEligible'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      jurisdictionEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResourceAvailabilityScore'
+       */
+      resourceAvailabilityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +264,21 @@ export interface SiteSurvey extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SoilStabilityIndex'
+       *   display name: 'SurveyorId'
        */
-      soilStabilityIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      surveyorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyComplete'
+       *   display name: 'SurveyTimestamp'
        */
-      surveyComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      surveyTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyDate'
+       *   display name: 'TerrainGrade'
        */
-      surveyDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TerrainClassification'
-       */
-      terrainClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      terrainGrade: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

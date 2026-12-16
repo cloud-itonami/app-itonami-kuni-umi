@@ -18,25 +18,35 @@ import type {
 
 export namespace ConstructionRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'kinematicsCalibrationScore'
     | 'lastUpdateTimestamp'
+    | 'ontologyVerificationState'
     | 'phaseName'
     | 'progressPercent'
-    | 'qualityGatePassed'
-    | 'robotActivityLog'
+    | 'repositoryAnchorId'
+    | 'robotFleetId'
+    | 'safetyCheckPassed'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly commissioningRecords: CommissioningRecord.ObjectSet;
-    readonly governingPlan: $SingleLinkAccessor<DeploymentPlan>;
+    readonly drivingDeploymentPlan: $SingleLinkAccessor<DeploymentPlan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +80,21 @@ export namespace ConstructionRecord {
     /**
      *   property status: active
      *
+     *   display name: 'KinematicsCalibrationScore'
+     */
+    readonly kinematicsCalibrationScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LastUpdateTimestamp'
      */
     readonly lastUpdateTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +110,21 @@ export namespace ConstructionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'QualityGatePassed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly qualityGatePassed: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotActivityLog'
+     *   display name: 'RobotFleetId'
      */
-    readonly robotActivityLog: $PropType['string'] | undefined;
+    readonly robotFleetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SafetyCheckPassed'
+     */
+    readonly safetyCheckPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface ConstructionRecord extends $ObjectTypeDefinition {
     strictProps: ConstructionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConstructionRecord';
-    description: 'A record of physical construction progress at a deployment site, tracking milestones, materials, and robot activity.';
+    description: 'Progress tracking record for physical infrastructure construction at a deployment site.';
     displayName: 'Construction Record';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,25 @@ export interface ConstructionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       commissioningRecords: $ObjectMetadata.Link<CommissioningRecord, true>;
-      governingPlan: $ObjectMetadata.Link<DeploymentPlan, false>;
+      drivingDeploymentPlan: $ObjectMetadata.Link<DeploymentPlan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +228,21 @@ export interface ConstructionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'KinematicsCalibrationScore'
+       */
+      kinematicsCalibrationScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LastUpdateTimestamp'
        */
       lastUpdateTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +258,21 @@ export interface ConstructionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QualityGatePassed'
+       *   display name: 'RepositoryAnchorId'
        */
-      qualityGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotActivityLog'
+       *   display name: 'RobotFleetId'
        */
-      robotActivityLog: $PropertyDef<'string', 'nullable', 'single'>;
+      robotFleetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SafetyCheckPassed'
+       */
+      safetyCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
