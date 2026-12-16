@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace commissionDeployment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    commissioningComplete: {
-      displayName: 'CommissioningComplete';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    commissioningDate: {
-      displayName: 'CommissioningDate';
+    commissioningAgentId: {
+      displayName: 'CommissioningAgentId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    commissionTimestamp: {
+      displayName: 'CommissionTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -53,10 +59,22 @@ export namespace commissionDeployment {
       nullable: false;
       type: 'string';
     };
+    fullyCommissioned: {
+      displayName: 'FullyCommissioned';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     operationalReadinessScore: {
@@ -65,10 +83,16 @@ export namespace commissionDeployment {
       nullable: false;
       type: 'double';
     };
-    plcDeviceId: {
-      displayName: 'PlcDeviceId';
+    plcValidationDigest: {
+      displayName: 'PlcValidationDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +110,14 @@ export namespace commissionDeployment {
   };
 
   /**
-   * Initiate the commissioning hand-off for a completed construction record, including PLC integration.
+   * Creates a CommissioningRecord validating IEC 61499 PLC compliance, counterparty classification, and operational readiness.
    */
   export interface Params {
-    readonly commissioningComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly commissioningDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly commissioningAgentId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly commissionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly counterpartyClassification?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -103,11 +129,17 @@ export namespace commissionDeployment {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fullyCommissioned?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly operationalReadinessScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly plcDeviceId: ActionParam.PrimitiveType<'string'>;
+    readonly plcValidationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace commissionDeployment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate the commissioning hand-off for a completed construction record, including PLC integration.
+     * Creates a CommissioningRecord validating IEC 61499 PLC compliance, counterparty classification, and operational readiness.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: commissionDeployment.Params,
@@ -132,29 +164,33 @@ export namespace commissionDeployment {
 }
 
 /**
- * Initiate the commissioning hand-off for a completed construction record, including PLC integration.
+ * Creates a CommissioningRecord validating IEC 61499 PLC compliance, counterparty classification, and operational readiness.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [commissioningComplete]
- * @param {ActionParam.PrimitiveType<"timestamp">} commissioningDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [commissioningAgentId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} commissionTimestamp
  * @param {ActionParam.PrimitiveType<"string">} [counterpartyClassification]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"boolean">} [fullyCommissioned]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} operationalReadinessScore
- * @param {ActionParam.PrimitiveType<"string">} plcDeviceId
+ * @param {ActionParam.PrimitiveType<"string">} plcValidationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface commissionDeployment extends ActionDefinition<commissionDeployment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'commissionDeployment';
-    description: 'Initiate the commissioning hand-off for a completed construction record, including PLC integration.';
+    description: 'Creates a CommissioningRecord validating IEC 61499 PLC compliance, counterparty classification, and operational readiness.';
     displayName: 'Commission Deployment';
     modifiedEntities: {
       CommissioningRecord: {

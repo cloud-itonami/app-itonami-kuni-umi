@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitSiteSurvey {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,29 @@ export namespace submitSiteSurvey {
       nullable: false;
       type: 'string';
     };
-    jurisdictionCode: {
-      displayName: 'JurisdictionCode';
+    jurisdictionEligible: {
+      displayName: 'JurisdictionEligible';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resourceAvailabilityScore: {
+      displayName: 'ResourceAvailabilityScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     siteName: {
       displayName: 'SiteName';
@@ -53,26 +77,20 @@ export namespace submitSiteSurvey {
       nullable: false;
       type: 'string';
     };
-    soilStabilityIndex: {
-      displayName: 'SoilStabilityIndex';
+    surveyorId: {
+      displayName: 'SurveyorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    surveyComplete: {
-      displayName: 'SurveyComplete';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    surveyDate: {
-      displayName: 'SurveyDate';
+    surveyTimestamp: {
+      displayName: 'SurveyTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    terrainClassification: {
-      displayName: 'TerrainClassification';
+    terrainGrade: {
+      displayName: 'TerrainGrade';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,9 +110,11 @@ export namespace submitSiteSurvey {
   };
 
   /**
-   * Submit a new site survey record with terrain, soil, and jurisdiction data for a deployment site.
+   * Creates a new SiteSurvey record from field-collected survey data, validating jurisdiction eligibility and terrain assessments.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +125,21 @@ export namespace submitSiteSurvey {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly jurisdictionEligible?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resourceAvailabilityScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly siteName: ActionParam.PrimitiveType<'string'>;
 
-    readonly soilStabilityIndex?: ActionParam.PrimitiveType<'double'> | null;
+    readonly surveyorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly surveyComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly surveyTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly surveyDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly terrainClassification: ActionParam.PrimitiveType<'string'>;
+    readonly terrainGrade: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace submitSiteSurvey {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a new site survey record with terrain, soil, and jurisdiction data for a deployment site.
+     * Creates a new SiteSurvey record from field-collected survey data, validating jurisdiction eligibility and terrain assessments.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitSiteSurvey.Params,
@@ -140,30 +164,33 @@ export namespace submitSiteSurvey {
 }
 
 /**
- * Submit a new site survey record with terrain, soil, and jurisdiction data for a deployment site.
+ * Creates a new SiteSurvey record from field-collected survey data, validating jurisdiction eligibility and terrain assessments.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [jurisdictionCode]
+ * @param {ActionParam.PrimitiveType<"boolean">} [jurisdictionEligible]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [resourceAvailabilityScore]
  * @param {ActionParam.PrimitiveType<"string">} siteName
- * @param {ActionParam.PrimitiveType<"double">} [soilStabilityIndex]
- * @param {ActionParam.PrimitiveType<"boolean">} [surveyComplete]
- * @param {ActionParam.PrimitiveType<"timestamp">} surveyDate
- * @param {ActionParam.PrimitiveType<"string">} terrainClassification
+ * @param {ActionParam.PrimitiveType<"string">} [surveyorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} surveyTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} terrainGrade
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitSiteSurvey extends ActionDefinition<submitSiteSurvey.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitSiteSurvey';
-    description: 'Submit a new site survey record with terrain, soil, and jurisdiction data for a deployment site.';
+    description: 'Creates a new SiteSurvey record from field-collected survey data, validating jurisdiction eligibility and terrain assessments.';
     displayName: 'Submit Site Survey';
     modifiedEntities: {
       SiteSurvey: {

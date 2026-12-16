@@ -17,6 +17,8 @@ export {
   ConstructionRecord,
   DecommissionRecord,
   DeploymentPlan,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SiteSurvey,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

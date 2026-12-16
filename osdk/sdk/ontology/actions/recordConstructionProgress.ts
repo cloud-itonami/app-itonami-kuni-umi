@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordConstructionProgress {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,23 @@ export namespace recordConstructionProgress {
       nullable: false;
       type: 'string';
     };
+    kinematicsCalibrationScore: {
+      displayName: 'KinematicsCalibrationScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     lastUpdateTimestamp: {
       displayName: 'LastUpdateTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     phaseName: {
       displayName: 'PhaseName';
@@ -59,17 +77,23 @@ export namespace recordConstructionProgress {
       nullable: false;
       type: 'double';
     };
-    qualityGatePassed: {
-      displayName: 'QualityGatePassed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    robotActivityLog: {
-      displayName: 'RobotActivityLog';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    robotFleetId: {
+      displayName: 'RobotFleetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    safetyCheckPassed: {
+      displayName: 'SafetyCheckPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +110,11 @@ export namespace recordConstructionProgress {
   };
 
   /**
-   * Update or create a construction progress record for a deployment plan, tracking phase completion.
+   * Updates or creates a ConstructionRecord with current phase progress, safety check results, and robotics fleet telemetry.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +125,21 @@ export namespace recordConstructionProgress {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly kinematicsCalibrationScore?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly lastUpdateTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly phaseName: ActionParam.PrimitiveType<'string'>;
 
     readonly progressPercent: ActionParam.PrimitiveType<'double'>;
 
-    readonly qualityGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly robotActivityLog?: ActionParam.PrimitiveType<'string'> | null;
+    readonly robotFleetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly safetyCheckPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace recordConstructionProgress {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update or create a construction progress record for a deployment plan, tracking phase completion.
+     * Updates or creates a ConstructionRecord with current phase progress, safety check results, and robotics fleet telemetry.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordConstructionProgress.Params,
@@ -132,29 +164,33 @@ export namespace recordConstructionProgress {
 }
 
 /**
- * Update or create a construction progress record for a deployment plan, tracking phase completion.
+ * Updates or creates a ConstructionRecord with current phase progress, safety check results, and robotics fleet telemetry.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"double">} [kinematicsCalibrationScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} lastUpdateTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} phaseName
  * @param {ActionParam.PrimitiveType<"double">} progressPercent
- * @param {ActionParam.PrimitiveType<"boolean">} [qualityGatePassed]
- * @param {ActionParam.PrimitiveType<"string">} [robotActivityLog]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [robotFleetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [safetyCheckPassed]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordConstructionProgress extends ActionDefinition<recordConstructionProgress.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordConstructionProgress';
-    description: 'Update or create a construction progress record for a deployment plan, tracking phase completion.';
+    description: 'Updates or creates a ConstructionRecord with current phase progress, safety check results, and robotics fleet telemetry.';
     displayName: 'Record Construction Progress';
     modifiedEntities: {
       ConstructionRecord: {

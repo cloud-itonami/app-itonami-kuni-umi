@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.kuniumideployment.ontology
+(ontology cloud.itonami.kuniumiplanetaryinfrafleet.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kuni-umi")
-  (:iri-base "https://itonami.cloud/ns/kuni-umi-deployment#")
+  (:iri-base "https://itonami.cloud/ns/kuni-umi-planetary-infra-fleet#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kuni-umi-deployment/SiteSurvey
+  (class :kuni-umi-planetary-infra-fleet/SiteSurvey
     (:extends [:kotoba/Resource])
-    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
-    (:primary-key :kuni-umi-deployment/entityId)
-    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/siteName :kuni-umi-deployment/surveyDate :kuni-umi-deployment/terrainClassification :kuni-umi-deployment/soilStabilityIndex :kuni-umi-deployment/jurisdictionCode :kuni-umi-deployment/surveyComplete])
-    (:invariant "A SiteSurvey must carry a jurisdictionCode that matches an eligible jurisdiction before a DeploymentPlan can be proposed.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kuni-umi-planetary-infra-fleet/entityId)
+    (:required [:kuni-umi-planetary-infra-fleet/entityId :kuni-umi-planetary-infra-fleet/siteName :kuni-umi-planetary-infra-fleet/surveyTimestamp :kuni-umi-planetary-infra-fleet/terrainGrade :kuni-umi-planetary-infra-fleet/jurisdictionEligible :kuni-umi-planetary-infra-fleet/resourceAvailabilityScore :kuni-umi-planetary-infra-fleet/surveyorId])
+    (:invariant "A SiteSurvey must have jurisdictionEligible=true before any DeploymentPlan can be proposed against it.")
     (:meaning "governance"))
 
-  (class :kuni-umi-deployment/DeploymentPlan
+  (class :kuni-umi-planetary-infra-fleet/DeploymentPlan
     (:extends [:kotoba/Resource])
-    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
-    (:primary-key :kuni-umi-deployment/entityId)
-    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/planVersion :kuni-umi-deployment/proposedStartDate :kuni-umi-deployment/estimatedDurationDays :kuni-umi-deployment/robotFleetId :kuni-umi-deployment/proportionalityScore :kuni-umi-deployment/planApproved])
-    (:invariant "A DeploymentPlan's proportionalityScore must exceed the configured threshold before planApproved can be set to true.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kuni-umi-planetary-infra-fleet/entityId)
+    (:required [:kuni-umi-planetary-infra-fleet/entityId :kuni-umi-planetary-infra-fleet/planName :kuni-umi-planetary-infra-fleet/proposedTimestamp :kuni-umi-planetary-infra-fleet/estimatedDurationDays :kuni-umi-planetary-infra-fleet/resourceBudget :kuni-umi-planetary-infra-fleet/proportionalityCheckPassed :kuni-umi-planetary-infra-fleet/planningAgentId])
+    (:invariant "A DeploymentPlan must have proportionalityCheckPassed=true before a ConstructionRecord can be created under it.")
     (:meaning "validation"))
 
-  (class :kuni-umi-deployment/ConstructionRecord
+  (class :kuni-umi-planetary-infra-fleet/ConstructionRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
-    (:primary-key :kuni-umi-deployment/entityId)
-    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/phaseName :kuni-umi-deployment/progressPercent :kuni-umi-deployment/lastUpdateTimestamp :kuni-umi-deployment/robotActivityLog :kuni-umi-deployment/qualityGatePassed])
-    (:invariant "A CommissioningRecord must have a counterpartyClassification assigned before commissioningComplete can be set to true.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kuni-umi-planetary-infra-fleet/entityId)
+    (:required [:kuni-umi-planetary-infra-fleet/entityId :kuni-umi-planetary-infra-fleet/phaseName :kuni-umi-planetary-infra-fleet/progressPercent :kuni-umi-planetary-infra-fleet/lastUpdateTimestamp :kuni-umi-planetary-infra-fleet/robotFleetId :kuni-umi-planetary-infra-fleet/safetyCheckPassed :kuni-umi-planetary-infra-fleet/kinematicsCalibrationScore])
+    (:invariant "A CommissioningRecord requires fullyCommissioned=true and a valid plcValidationDigest before the associated infrastructure enters operationa")
+    (:meaning "admission"))
+
+  (class :kuni-umi-planetary-infra-fleet/CommissioningRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kuni-umi-planetary-infra-fleet/entityId)
+    (:required [:kuni-umi-planetary-infra-fleet/entityId :kuni-umi-planetary-infra-fleet/commissionTimestamp :kuni-umi-planetary-infra-fleet/operationalReadinessScore :kuni-umi-planetary-infra-fleet/plcValidationDigest :kuni-umi-planetary-infra-fleet/counterpartyClassification :kuni-umi-planetary-infra-fleet/fullyCommissioned :kuni-umi-planetary-infra-fleet/commissioningAgentId])
+    (:invariant "Every AuditWitness must have tamperDetected=false and a non-empty witnessSignature to be considered valid in the audit trail.")
+    (:meaning "assurance"))
+
+  (class :kuni-umi-planetary-infra-fleet/AuditWitness
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kuni-umi-planetary-infra-fleet/entityId)
+    (:required [:kuni-umi-planetary-infra-fleet/entityId :kuni-umi-planetary-infra-fleet/auditEventTimestamp :kuni-umi-planetary-infra-fleet/eventCategory :kuni-umi-planetary-infra-fleet/witnessSignature :kuni-umi-planetary-infra-fleet/tamperDetected :kuni-umi-planetary-infra-fleet/chainOfCustodyDigest])
+    (:invariant "A DecommissionRecord requires decommissionAuthorized=true and a reasonCode from the allowed set before asset recovery proceeds.")
     (:meaning "governance"))
 
-  (class :kuni-umi-deployment/CommissioningRecord
+  (class :kuni-umi-planetary-infra-fleet/DecommissionRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
-    (:primary-key :kuni-umi-deployment/entityId)
-    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/plcDeviceId :kuni-umi-deployment/commissioningDate :kuni-umi-deployment/operationalReadinessScore :kuni-umi-deployment/counterpartyClassification :kuni-umi-deployment/commissioningComplete])
-    (:invariant "An AuditWitness record must contain a valid witnessSignature and evidenceHash before attestationVerified can be set to true.")
-    (:meaning "evidence"))
-
-  (class :kuni-umi-deployment/AuditWitness
-    (:extends [:kotoba/Resource])
-    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
-    (:primary-key :kuni-umi-deployment/entityId)
-    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/auditEventTimestamp :kuni-umi-deployment/witnessSignature :kuni-umi-deployment/complianceStatus :kuni-umi-deployment/evidenceHash :kuni-umi-deployment/attestationVerified])
-    (:invariant "A DeploymentPlan cannot transition to planApproved=true unless its linked SiteSurvey has surveyComplete=true.")
-    (:meaning "lifecycle"))
-
-  (class :kuni-umi-deployment/DecommissionRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:kuni-umi-deployment/DomainGovernedArtifact])
-    (:primary-key :kuni-umi-deployment/entityId)
-    (:required [:kuni-umi-deployment/entityId :kuni-umi-deployment/decommissionDate :kuni-umi-deployment/assetRecoveryPercent :kuni-umi-deployment/siteRestorationComplete :kuni-umi-deployment/disposalMethod])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kuni-umi-planetary-infra-fleet/entityId)
+    (:required [:kuni-umi-planetary-infra-fleet/entityId :kuni-umi-planetary-infra-fleet/decommissionTimestamp :kuni-umi-planetary-infra-fleet/reasonCode :kuni-umi-planetary-infra-fleet/assetRecoveryPercent :kuni-umi-planetary-infra-fleet/environmentalImpactScore :kuni-umi-planetary-infra-fleet/decommissionAuthorized])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record documenting the decommissioning of a deployment site, including asset recovery and site restoration."))
+    (:meaning "Record governing the decommissioning of deployed infrastructure assets at end-of-life or when superseded."))
 
-  (relation :kuni-umi-deployment/siteSurveyToDeploymentPlan
-    (:from :kuni-umi-deployment/SiteSurvey)
-    (:to :kuni-umi-deployment/DeploymentPlan)
-    (:foreign-key :kuni-umi-deployment/entityId))
+  (relation :kuni-umi-planetary-infra-fleet/siteSurveySupportsDeploymentPlan
+    (:from :kuni-umi-planetary-infra-fleet/SiteSurvey)
+    (:to :kuni-umi-planetary-infra-fleet/DeploymentPlan)
+    (:foreign-key :kuni-umi-planetary-infra-fleet/entityId))
 
-  (relation :kuni-umi-deployment/deploymentPlanToConstructionRecord
-    (:from :kuni-umi-deployment/DeploymentPlan)
-    (:to :kuni-umi-deployment/ConstructionRecord)
-    (:foreign-key :kuni-umi-deployment/entityId))
+  (relation :kuni-umi-planetary-infra-fleet/deploymentPlanDrivesConstructionRecord
+    (:from :kuni-umi-planetary-infra-fleet/DeploymentPlan)
+    (:to :kuni-umi-planetary-infra-fleet/ConstructionRecord)
+    (:foreign-key :kuni-umi-planetary-infra-fleet/entityId))
 
-  (relation :kuni-umi-deployment/constructionRecordToCommissioningRecord
-    (:from :kuni-umi-deployment/ConstructionRecord)
-    (:to :kuni-umi-deployment/CommissioningRecord)
-    (:foreign-key :kuni-umi-deployment/entityId))
+  (relation :kuni-umi-planetary-infra-fleet/constructionRecordFeedsCommissioningRecord
+    (:from :kuni-umi-planetary-infra-fleet/ConstructionRecord)
+    (:to :kuni-umi-planetary-infra-fleet/CommissioningRecord)
+    (:foreign-key :kuni-umi-planetary-infra-fleet/entityId))
 
-  (relation :kuni-umi-deployment/commissioningRecordToAuditWitness
-    (:from :kuni-umi-deployment/CommissioningRecord)
-    (:to :kuni-umi-deployment/AuditWitness)
-    (:foreign-key :kuni-umi-deployment/entityId))
+  (relation :kuni-umi-planetary-infra-fleet/auditWitnessCoversSiteSurvey
+    (:from :kuni-umi-planetary-infra-fleet/AuditWitness)
+    (:to :kuni-umi-planetary-infra-fleet/SiteSurvey)
+    (:foreign-key :kuni-umi-planetary-infra-fleet/entityId))
 
-  (relation :kuni-umi-deployment/commissioningRecordToDecommissionRecord
-    (:from :kuni-umi-deployment/CommissioningRecord)
-    (:to :kuni-umi-deployment/DecommissionRecord)
-    (:foreign-key :kuni-umi-deployment/entityId))
+  (relation :kuni-umi-planetary-infra-fleet/commissioningRecordTriggersDecommissionRecord
+    (:from :kuni-umi-planetary-infra-fleet/CommissioningRecord)
+    (:to :kuni-umi-planetary-infra-fleet/DecommissionRecord)
+    (:foreign-key :kuni-umi-planetary-infra-fleet/entityId))
 
-  (action :kuni-umi-deployment/submit-site-survey
-    (:target :kuni-umi-deployment/SiteSurvey)
+  (cross-relation :kuni-umi-planetary-infra-fleet/kuniUmiPlanetaryInfraFleetToRepositoryAnchor
+    (:from :kuni-umi-planetary-infra-fleet/SiteSurvey)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kuni-umi-planetary-infra-fleet/repositoryAnchorId))
+
+  (cross-relation :kuni-umi-planetary-infra-fleet/kuniUmiPlanetaryInfraFleetToCanonicalParent
+    (:from :kuni-umi-planetary-infra-fleet/SiteSurvey)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kuni-umi-planetary-infra-fleet/canonicalTargetId))
+
+  (action :kuni-umi-planetary-infra-fleet/submit-site-survey
+    (:target :kuni-umi-planetary-infra-fleet/SiteSurvey)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submit a new site survey record with terrain, soil, and jurisdiction data for a deployment site."))
+    (:meaning "Creates a new SiteSurvey record from field-collected survey data, validating jurisdiction eligibility and terrain assessments."))
 
-  (action :kuni-umi-deployment/propose-deployment-plan
-    (:target :kuni-umi-deployment/DeploymentPlan)
+  (action :kuni-umi-planetary-infra-fleet/propose-deployment-plan
+    (:target :kuni-umi-planetary-infra-fleet/DeploymentPlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new deployment plan proposal linking to a site survey, specifying fleet assignment and timeline."))
+    (:meaning "Creates a DeploymentPlan linked to an eligible SiteSurvey, running proportionality checks and resource budget allocation."))
 
-  (action :kuni-umi-deployment/record-construction-progress
-    (:target :kuni-umi-deployment/ConstructionRecord)
+  (action :kuni-umi-planetary-infra-fleet/record-construction-progress
+    (:target :kuni-umi-planetary-infra-fleet/ConstructionRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Update or create a construction progress record for a deployment plan, tracking phase completion."))
+    (:meaning "Updates or creates a ConstructionRecord with current phase progress, safety check results, and robotics fleet telemetry."))
 
-  (action :kuni-umi-deployment/commission-deployment
-    (:target :kuni-umi-deployment/CommissioningRecord)
+  (action :kuni-umi-planetary-infra-fleet/commission-deployment
+    (:target :kuni-umi-planetary-infra-fleet/CommissioningRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiate the commissioning hand-off for a completed construction record, including PLC integration."))
+    (:meaning "Creates a CommissioningRecord validating IEC 61499 PLC compliance, counterparty classification, and operational readiness."))
 
-  (action :kuni-umi-deployment/record-physical-audit-event
-    (:target :kuni-umi-deployment/AuditWitness)
+  (action :kuni-umi-planetary-infra-fleet/record-physical-audit-event
+    (:target :kuni-umi-planetary-infra-fleet/AuditWitness)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record an immutable audit witness event with cryptographic attestation for a deployment artifact."))
+    (:meaning "Appends an immutable audit witness entry with cryptographic signature and chain-of-custody digest."))
 
-  (action :kuni-umi-deployment/initiate-decommission
-    (:target :kuni-umi-deployment/DecommissionRecord)
+  (action :kuni-umi-planetary-infra-fleet/initiate-decommission
+    (:target :kuni-umi-planetary-infra-fleet/DecommissionRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Begin the decommissioning process for a commissioned deployment, tracking asset recovery."))
+    (:meaning "Creates a DecommissionRecord for a previously commissioned asset, requiring authorization and environmental impact assessment."))
 
 )

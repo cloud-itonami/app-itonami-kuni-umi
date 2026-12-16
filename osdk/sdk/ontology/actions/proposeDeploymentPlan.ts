@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace proposeDeploymentPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,35 +53,47 @@ export namespace proposeDeploymentPlan {
       nullable: false;
       type: 'string';
     };
-    planApproved: {
-      displayName: 'PlanApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    planName: {
+      displayName: 'PlanName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    planningAgentId: {
+      displayName: 'PlanningAgentId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    proportionalityCheckPassed: {
+      displayName: 'ProportionalityCheckPassed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    planVersion: {
-      displayName: 'PlanVersion';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    proportionalityScore: {
-      displayName: 'ProportionalityScore';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    proposedStartDate: {
-      displayName: 'ProposedStartDate';
+    proposedTimestamp: {
+      displayName: 'ProposedTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    robotFleetId: {
-      displayName: 'RobotFleetId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    resourceBudget: {
+      displayName: 'ResourceBudget';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,11 @@ export namespace proposeDeploymentPlan {
   };
 
   /**
-   * Create a new deployment plan proposal linking to a site survey, specifying fleet assignment and timeline.
+   * Creates a DeploymentPlan linked to an eligible SiteSurvey, running proportionality checks and resource budget allocation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -107,15 +127,19 @@ export namespace proposeDeploymentPlan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly planApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly planVersion: ActionParam.PrimitiveType<'integer'>;
+    readonly planName: ActionParam.PrimitiveType<'string'>;
 
-    readonly proportionalityScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly planningAgentId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposedStartDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly proportionalityCheckPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly robotFleetId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly proposedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resourceBudget?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace proposeDeploymentPlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new deployment plan proposal linking to a site survey, specifying fleet assignment and timeline.
+     * Creates a DeploymentPlan linked to an eligible SiteSurvey, running proportionality checks and resource budget allocation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: proposeDeploymentPlan.Params,
@@ -140,30 +164,33 @@ export namespace proposeDeploymentPlan {
 }
 
 /**
- * Create a new deployment plan proposal linking to a site survey, specifying fleet assignment and timeline.
+ * Creates a DeploymentPlan linked to an eligible SiteSurvey, running proportionality checks and resource budget allocation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"integer">} estimatedDurationDays
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [planApproved]
- * @param {ActionParam.PrimitiveType<"integer">} planVersion
- * @param {ActionParam.PrimitiveType<"double">} [proportionalityScore]
- * @param {ActionParam.PrimitiveType<"timestamp">} proposedStartDate
- * @param {ActionParam.PrimitiveType<"string">} [robotFleetId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} planName
+ * @param {ActionParam.PrimitiveType<"string">} [planningAgentId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [proportionalityCheckPassed]
+ * @param {ActionParam.PrimitiveType<"timestamp">} proposedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [resourceBudget]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface proposeDeploymentPlan extends ActionDefinition<proposeDeploymentPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'proposeDeploymentPlan';
-    description: 'Create a new deployment plan proposal linking to a site survey, specifying fleet assignment and timeline.';
+    description: 'Creates a DeploymentPlan linked to an eligible SiteSurvey, running proportionality checks and resource budget allocation.';
     displayName: 'Propose Deployment Plan';
     modifiedEntities: {
       DeploymentPlan: {

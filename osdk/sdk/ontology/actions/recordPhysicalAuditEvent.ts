@@ -11,22 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordPhysicalAuditEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationVerified: {
-      displayName: 'AttestationVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     auditEventTimestamp: {
       displayName: 'AuditEventTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    complianceStatus: {
-      displayName: 'ComplianceStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    chainOfCustodyDigest: {
+      displayName: 'ChainOfCustodyDigest';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,10 +47,10 @@ export namespace recordPhysicalAuditEvent {
       nullable: false;
       type: 'string';
     };
-    evidenceHash: {
-      displayName: 'EvidenceHash';
+    eventCategory: {
+      displayName: 'EventCategory';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -64,6 +64,24 @@ export namespace recordPhysicalAuditEvent {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tamperDetected: {
+      displayName: 'TamperDetected';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,14 @@ export namespace recordPhysicalAuditEvent {
   };
 
   /**
-   * Record an immutable audit witness event with cryptographic attestation for a deployment artifact.
+   * Appends an immutable audit witness entry with cryptographic signature and chain-of-custody digest.
    */
   export interface Params {
-    readonly attestationVerified?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly auditEventTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly complianceStatus: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly chainOfCustodyDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,11 +119,17 @@ export namespace recordPhysicalAuditEvent {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evidenceHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly eventCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tamperDetected?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordPhysicalAuditEvent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record an immutable audit witness event with cryptographic attestation for a deployment artifact.
+     * Appends an immutable audit witness entry with cryptographic signature and chain-of-custody digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordPhysicalAuditEvent.Params,
@@ -132,21 +156,24 @@ export namespace recordPhysicalAuditEvent {
 }
 
 /**
- * Record an immutable audit witness event with cryptographic attestation for a deployment artifact.
+ * Appends an immutable audit witness entry with cryptographic signature and chain-of-custody digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [attestationVerified]
  * @param {ActionParam.PrimitiveType<"timestamp">} auditEventTimestamp
- * @param {ActionParam.PrimitiveType<"string">} complianceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [chainOfCustodyDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} [evidenceHash]
+ * @param {ActionParam.PrimitiveType<"string">} eventCategory
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [tamperDetected]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} witnessSignature
@@ -154,7 +181,7 @@ export namespace recordPhysicalAuditEvent {
 export interface recordPhysicalAuditEvent extends ActionDefinition<recordPhysicalAuditEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordPhysicalAuditEvent';
-    description: 'Record an immutable audit witness event with cryptographic attestation for a deployment artifact.';
+    description: 'Appends an immutable audit witness entry with cryptographic signature and chain-of-custody digest.';
     displayName: 'Record Physical Audit Event';
     modifiedEntities: {
       AuditWitness: {

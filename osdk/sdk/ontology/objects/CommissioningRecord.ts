@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ConstructionRecord } from './ConstructionRecord.js';
-import type { AuditWitness } from './AuditWitness.js';
 import type { DecommissionRecord } from './DecommissionRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,38 +18,47 @@ import type {
 
 export namespace CommissioningRecord {
   export type PropertyKeys =
-    | 'commissioningComplete'
-    | 'commissioningDate'
+    | 'canonicalTargetId'
+    | 'commissioningAgentId'
+    | 'commissionTimestamp'
     | 'counterpartyClassification'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fullyCommissioned'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'operationalReadinessScore'
-    | 'plcDeviceId'
+    | 'plcValidationDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditWitnesses: AuditWitness.ObjectSet;
     readonly decommissionRecords: DecommissionRecord.ObjectSet;
-    readonly sourceConstruction: $SingleLinkAccessor<ConstructionRecord>;
+    readonly feedingConstructionRecord: $SingleLinkAccessor<ConstructionRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissioningComplete'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissioningComplete: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommissioningDate'
+     *   display name: 'CommissioningAgentId'
      */
-    readonly commissioningDate: $PropType['timestamp'] | undefined;
+    readonly commissioningAgentId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommissionTimestamp'
+     */
+    readonly commissionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +92,21 @@ export namespace CommissioningRecord {
     /**
      *   property status: active
      *
+     *   display name: 'FullyCommissioned'
+     */
+    readonly fullyCommissioned: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +116,15 @@ export namespace CommissioningRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PlcDeviceId'
+     *   display name: 'PlcValidationDigest'
      */
-    readonly plcDeviceId: $PropType['string'] | undefined;
+    readonly plcValidationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +167,7 @@ export interface CommissioningRecord extends $ObjectTypeDefinition {
     strictProps: CommissioningRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommissioningRecord';
-    description: 'A record documenting the commissioning hand-off from construction to operational status, including IEC 61499 PLC integration.';
+    description: 'Final commissioning record validating that deployed infrastructure meets operational readiness criteria.';
     displayName: 'Commissioning Record';
     icon: {
       type: 'blueprint';
@@ -150,15 +176,14 @@ export interface CommissioningRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditWitnesses: $ObjectMetadata.Link<AuditWitness, true>;
       decommissionRecords: $ObjectMetadata.Link<DecommissionRecord, true>;
-      sourceConstruction: $ObjectMetadata.Link<ConstructionRecord, false>;
+      feedingConstructionRecord: $ObjectMetadata.Link<ConstructionRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +192,21 @@ export interface CommissioningRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommissioningComplete'
+       *   display name: 'CanonicalTargetId'
        */
-      commissioningComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommissioningDate'
+       *   display name: 'CommissioningAgentId'
        */
-      commissioningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      commissioningAgentId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommissionTimestamp'
+       */
+      commissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +240,21 @@ export interface CommissioningRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FullyCommissioned'
+       */
+      fullyCommissioned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +264,15 @@ export interface CommissioningRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlcDeviceId'
+       *   display name: 'PlcValidationDigest'
        */
-      plcDeviceId: $PropertyDef<'string', 'nullable', 'single'>;
+      plcValidationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

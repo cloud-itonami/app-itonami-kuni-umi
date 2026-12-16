@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kuni-umi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objSiteSurvey = defineObject({
   apiName: "SiteSurvey",
-  displayName: "Site Survey Record",
-  pluralDisplayName: "Site Survey Records",
-  description: "A geological and environmental survey of a deployment site, capturing terrain, soil, and infrastructure-readiness data.",
+  displayName: "Site Survey",
+  pluralDisplayName: "Site Surveys",
+  description: "Physical survey record of a deployment site including terrain, jurisdiction eligibility, and resource availability assessments.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     siteName: str(),
-    surveyDate: ts(),
-    terrainClassification: str(),
-    soilStabilityIndex: dbl(),
-    jurisdictionCode: str(),
-    surveyComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    surveyTimestamp: ts(),
+    terrainGrade: str(),
+    jurisdictionEligible: bool(),
+    resourceAvailabilityScore: dbl(),
+    surveyorId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +156,25 @@ export const objDeploymentPlan = defineObject({
   apiName: "DeploymentPlan",
   displayName: "Deployment Plan",
   pluralDisplayName: "Deployment Plans",
-  description: "A proposed deployment plan specifying robot fleet assignments, timeline, and resource allocation for a construction phase.",
+  description: "Proposed deployment plan linking a site survey to construction orchestration parameters and resource allocation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    planVersion: int(),
-    proposedStartDate: ts(),
+    planName: str(),
+    proposedTimestamp: ts(),
     estimatedDurationDays: int(),
-    robotFleetId: str(),
-    proportionalityScore: dbl(),
-    planApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    resourceBudget: dbl(),
+    proportionalityCheckPassed: bool(),
+    planningAgentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,7 +184,7 @@ export const objConstructionRecord = defineObject({
   apiName: "ConstructionRecord",
   displayName: "Construction Record",
   pluralDisplayName: "Construction Records",
-  description: "A record of physical construction progress at a deployment site, tracking milestones, materials, and robot activity.",
+  description: "Progress tracking record for physical infrastructure construction at a deployment site.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -143,12 +193,16 @@ export const objConstructionRecord = defineObject({
     phaseName: str(),
     progressPercent: dbl(),
     lastUpdateTimestamp: ts(),
-    robotActivityLog: str(),
-    qualityGatePassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    robotFleetId: str(),
+    safetyCheckPassed: bool(),
+    kinematicsCalibrationScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,21 +212,25 @@ export const objCommissioningRecord = defineObject({
   apiName: "CommissioningRecord",
   displayName: "Commissioning Record",
   pluralDisplayName: "Commissioning Records",
-  description: "A record documenting the commissioning hand-off from construction to operational status, including IEC 61499 PLC integration.",
+  description: "Final commissioning record validating that deployed infrastructure meets operational readiness criteria.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    plcDeviceId: str(),
-    commissioningDate: ts(),
+    commissionTimestamp: ts(),
     operationalReadinessScore: dbl(),
+    plcValidationDigest: str(),
     counterpartyClassification: str(),
-    commissioningComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    fullyCommissioned: bool(),
+    commissioningAgentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,23 +238,26 @@ export const objCommissioningRecord = defineObject({
 
 export const objAuditWitness = defineObject({
   apiName: "AuditWitness",
-  displayName: "Audit Witness Record",
-  pluralDisplayName: "Audit Witness Records",
-  description: "An immutable audit witness event capturing physical audit observations, attestations, and compliance evidence.",
+  displayName: "Audit Witness",
+  pluralDisplayName: "Audit Witnesses",
+  description: "Immutable audit trail record capturing physical audit events across the deployment lifecycle.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     auditEventTimestamp: ts(),
+    eventCategory: str(),
     witnessSignature: str(),
-    complianceStatus: str(),
-    evidenceHash: str(),
-    attestationVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    tamperDetected: bool(),
+    chainOfCustodyDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,27 +267,31 @@ export const objDecommissionRecord = defineObject({
   apiName: "DecommissionRecord",
   displayName: "Decommission Record",
   pluralDisplayName: "Decommission Records",
-  description: "A record documenting the decommissioning of a deployment site, including asset recovery and site restoration.",
+  description: "Record governing the decommissioning of deployed infrastructure assets at end-of-life or when superseded.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    decommissionDate: ts(),
+    decommissionTimestamp: ts(),
+    reasonCode: str(),
     assetRecoveryPercent: dbl(),
-    siteRestorationComplete: bool(),
-    disposalMethod: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    environmentalImpactScore: dbl(),
+    decommissionAuthorized: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSiteSurveyToDeploymentPlan = defineLink({
-  apiName: "siteSurveyToDeploymentPlan",
+export const linkSiteSurveySupportsDeploymentPlan = defineLink({
+  apiName: "siteSurveySupportsDeploymentPlan",
   one: {
     object: objSiteSurvey,
     metadata: {
@@ -239,17 +304,17 @@ export const linkSiteSurveyToDeploymentPlan = defineLink({
   toMany: {
     object: objDeploymentPlan,
     metadata: {
-      apiName: "sourceSurvey",
-      displayName: "sourceSurvey",
-      pluralDisplayName: "sourceSurvey",
+      apiName: "supportingSiteSurvey",
+      displayName: "supportingSiteSurvey",
+      pluralDisplayName: "supportingSiteSurvey",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeploymentPlanToConstructionRecord = defineLink({
-  apiName: "deploymentPlanToConstructionRecord",
+export const linkDeploymentPlanDrivesConstructionRecord = defineLink({
+  apiName: "deploymentPlanDrivesConstructionRecord",
   one: {
     object: objDeploymentPlan,
     metadata: {
@@ -262,17 +327,17 @@ export const linkDeploymentPlanToConstructionRecord = defineLink({
   toMany: {
     object: objConstructionRecord,
     metadata: {
-      apiName: "governingPlan",
-      displayName: "governingPlan",
-      pluralDisplayName: "governingPlan",
+      apiName: "drivingDeploymentPlan",
+      displayName: "drivingDeploymentPlan",
+      pluralDisplayName: "drivingDeploymentPlan",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkConstructionRecordToCommissioningRecord = defineLink({
-  apiName: "constructionRecordToCommissioningRecord",
+export const linkConstructionRecordFeedsCommissioningRecord = defineLink({
+  apiName: "constructionRecordFeedsCommissioningRecord",
   one: {
     object: objConstructionRecord,
     metadata: {
@@ -285,40 +350,40 @@ export const linkConstructionRecordToCommissioningRecord = defineLink({
   toMany: {
     object: objCommissioningRecord,
     metadata: {
-      apiName: "sourceConstruction",
-      displayName: "sourceConstruction",
-      pluralDisplayName: "sourceConstruction",
+      apiName: "feedingConstructionRecord",
+      displayName: "feedingConstructionRecord",
+      pluralDisplayName: "feedingConstructionRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCommissioningRecordToAuditWitness = defineLink({
-  apiName: "commissioningRecordToAuditWitness",
+export const linkAuditWitnessCoversSiteSurvey = defineLink({
+  apiName: "auditWitnessCoversSiteSurvey",
   one: {
-    object: objCommissioningRecord,
+    object: objAuditWitness,
     metadata: {
-      apiName: "auditWitnesses",
-      displayName: "auditWitnesses",
-      pluralDisplayName: "auditWitnesses",
+      apiName: "siteSurveys",
+      displayName: "siteSurveys",
+      pluralDisplayName: "siteSurveys",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditWitness,
+    object: objSiteSurvey,
     metadata: {
-      apiName: "witnessedRecord",
-      displayName: "witnessedRecord",
-      pluralDisplayName: "witnessedRecord",
+      apiName: "coveringAuditWitness",
+      displayName: "coveringAuditWitness",
+      pluralDisplayName: "coveringAuditWitness",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCommissioningRecordToDecommissionRecord = defineLink({
-  apiName: "commissioningRecordToDecommissionRecord",
+export const linkCommissioningRecordTriggersDecommissionRecord = defineLink({
+  apiName: "commissioningRecordTriggersDecommissionRecord",
   one: {
     object: objCommissioningRecord,
     metadata: {
@@ -331,26 +396,72 @@ export const linkCommissioningRecordToDecommissionRecord = defineLink({
   toMany: {
     object: objDecommissionRecord,
     metadata: {
-      apiName: "decommissionedRecord",
-      displayName: "decommissionedRecord",
-      pluralDisplayName: "decommissionedRecord",
+      apiName: "triggeringCommissioningRecord",
+      displayName: "triggeringCommissioningRecord",
+      pluralDisplayName: "triggeringCommissioningRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kuniUmiPlanetaryInfraFleetToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kuniUmiPlanetaryInfraFleetGovernedRecords",
+      displayName: "kuniUmiPlanetaryInfraFleetGovernedRecords",
+      pluralDisplayName: "kuniUmiPlanetaryInfraFleetGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSiteSurvey,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kuniUmiPlanetaryInfraFleetToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kuniUmiPlanetaryInfraFleetDomainItems",
+      displayName: "kuniUmiPlanetaryInfraFleetDomainItems",
+      pluralDisplayName: "kuniUmiPlanetaryInfraFleetDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSiteSurvey,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionSubmitSiteSurvey = defineCreateObjectAction({
   objectType: objSiteSurvey,
   apiName: "submit-site-survey",
   displayName: "Submit Site Survey",
-  description: "Submit a new site survey record with terrain, soil, and jurisdiction data for a deployment site.",
+  description: "Creates a new SiteSurvey record from field-collected survey data, validating jurisdiction eligibility and terrain assessments.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     siteName: reqStr(),
-    surveyDate: reqTs(),
-    terrainClassification: reqStr(),
+    surveyTimestamp: reqTs(),
+    terrainGrade: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,12 +474,12 @@ export const actionProposeDeploymentPlan = defineCreateObjectAction({
   objectType: objDeploymentPlan,
   apiName: "propose-deployment-plan",
   displayName: "Propose Deployment Plan",
-  description: "Create a new deployment plan proposal linking to a site survey, specifying fleet assignment and timeline.",
+  description: "Creates a DeploymentPlan linked to an eligible SiteSurvey, running proportionality checks and resource budget allocation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    planVersion: reqInt(),
-    proposedStartDate: reqTs(),
+    planName: reqStr(),
+    proposedTimestamp: reqTs(),
     estimatedDurationDays: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -382,7 +493,7 @@ export const actionRecordConstructionProgress = defineCreateObjectAction({
   objectType: objConstructionRecord,
   apiName: "record-construction-progress",
   displayName: "Record Construction Progress",
-  description: "Update or create a construction progress record for a deployment plan, tracking phase completion.",
+  description: "Updates or creates a ConstructionRecord with current phase progress, safety check results, and robotics fleet telemetry.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -401,13 +512,13 @@ export const actionCommissionDeployment = defineCreateObjectAction({
   objectType: objCommissioningRecord,
   apiName: "commission-deployment",
   displayName: "Commission Deployment",
-  description: "Initiate the commissioning hand-off for a completed construction record, including PLC integration.",
+  description: "Creates a CommissioningRecord validating IEC 61499 PLC compliance, counterparty classification, and operational readiness.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    plcDeviceId: reqStr(),
-    commissioningDate: reqTs(),
+    commissionTimestamp: reqTs(),
     operationalReadinessScore: reqDbl(),
+    plcValidationDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +531,13 @@ export const actionRecordPhysicalAuditEvent = defineCreateObjectAction({
   objectType: objAuditWitness,
   apiName: "record-physical-audit-event",
   displayName: "Record Physical Audit Event",
-  description: "Record an immutable audit witness event with cryptographic attestation for a deployment artifact.",
+  description: "Appends an immutable audit witness entry with cryptographic signature and chain-of-custody digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     auditEventTimestamp: reqTs(),
+    eventCategory: reqStr(),
     witnessSignature: reqStr(),
-    complianceStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -439,13 +550,13 @@ export const actionInitiateDecommission = defineCreateObjectAction({
   objectType: objDecommissionRecord,
   apiName: "initiate-decommission",
   displayName: "Initiate Decommission",
-  description: "Begin the decommissioning process for a commissioned deployment, tracking asset recovery.",
+  description: "Creates a DecommissionRecord for a previously commissioned asset, requiring authorization and environmental impact assessment.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    decommissionDate: reqTs(),
+    decommissionTimestamp: reqTs(),
+    reasonCode: reqStr(),
     assetRecoveryPercent: reqDbl(),
-    siteRestorationComplete: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

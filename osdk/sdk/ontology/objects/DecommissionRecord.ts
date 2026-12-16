@@ -18,19 +18,23 @@ import type {
 export namespace DecommissionRecord {
   export type PropertyKeys =
     | 'assetRecoveryPercent'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decommissionDate'
-    | 'disposalMethod'
+    | 'decommissionAuthorized'
+    | 'decommissionTimestamp'
     | 'egressPermitted'
     | 'entityId'
+    | 'environmentalImpactScore'
     | 'executionMode'
     | 'governanceStatus'
-    | 'siteRestorationComplete'
+    | 'ontologyVerificationState'
+    | 'reasonCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly decommissionedRecord: $SingleLinkAccessor<CommissioningRecord>;
+    readonly triggeringCommissioningRecord: $SingleLinkAccessor<CommissioningRecord>;
   }
 
   export interface Props {
@@ -43,21 +47,27 @@ export namespace DecommissionRecord {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DecommissionDate'
+     *   display name: 'DecommissionAuthorized'
      */
-    readonly decommissionDate: $PropType['timestamp'] | undefined;
+    readonly decommissionAuthorized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisposalMethod'
+     *   display name: 'DecommissionTimestamp'
      */
-    readonly disposalMethod: $PropType['string'] | undefined;
+    readonly decommissionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -73,6 +83,12 @@ export namespace DecommissionRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EnvironmentalImpactScore'
+     */
+    readonly environmentalImpactScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,9 +101,21 @@ export namespace DecommissionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SiteRestorationComplete'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly siteRestorationComplete: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReasonCode'
+     */
+    readonly reasonCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface DecommissionRecord extends $ObjectTypeDefinition {
     strictProps: DecommissionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DecommissionRecord';
-    description: 'A record documenting the decommissioning of a deployment site, including asset recovery and site restoration.';
+    description: 'Record governing the decommissioning of deployed infrastructure assets at end-of-life or when superseded.';
     displayName: 'Decommission Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface DecommissionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decommissionedRecord: $ObjectMetadata.Link<CommissioningRecord, false>;
+      triggeringCommissioningRecord: $ObjectMetadata.Link<CommissioningRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,21 +188,27 @@ export interface DecommissionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DecommissionDate'
+       *   display name: 'DecommissionAuthorized'
        */
-      decommissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      decommissionAuthorized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DisposalMethod'
+       *   display name: 'DecommissionTimestamp'
        */
-      disposalMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      decommissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,6 +224,12 @@ export interface DecommissionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EnvironmentalImpactScore'
+       */
+      environmentalImpactScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +242,21 @@ export interface DecommissionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SiteRestorationComplete'
+       *   display name: 'OntologyVerificationState'
        */
-      siteRestorationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReasonCode'
+       */
+      reasonCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

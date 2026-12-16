@@ -18,26 +18,35 @@ import type {
 
 export namespace DeploymentPlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'estimatedDurationDays'
     | 'executionMode'
     | 'governanceStatus'
-    | 'planApproved'
-    | 'planVersion'
-    | 'proportionalityScore'
-    | 'proposedStartDate'
-    | 'robotFleetId'
+    | 'ontologyVerificationState'
+    | 'planName'
+    | 'planningAgentId'
+    | 'proportionalityCheckPassed'
+    | 'proposedTimestamp'
+    | 'repositoryAnchorId'
+    | 'resourceBudget'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly constructionRecords: ConstructionRecord.ObjectSet;
-    readonly sourceSurvey: $SingleLinkAccessor<SiteSurvey>;
+    readonly supportingSiteSurvey: $SingleLinkAccessor<SiteSurvey>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +86,45 @@ export namespace DeploymentPlan {
     /**
      *   property status: active
      *
-     *   display name: 'PlanApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly planApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanVersion'
+     *   display name: 'PlanName'
      */
-    readonly planVersion: $PropType['integer'] | undefined;
+    readonly planName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProportionalityScore'
+     *   display name: 'PlanningAgentId'
      */
-    readonly proportionalityScore: $PropType['double'] | undefined;
+    readonly planningAgentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedStartDate'
+     *   display name: 'ProportionalityCheckPassed'
      */
-    readonly proposedStartDate: $PropType['timestamp'] | undefined;
+    readonly proportionalityCheckPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotFleetId'
+     *   display name: 'ProposedTimestamp'
      */
-    readonly robotFleetId: $PropType['string'] | undefined;
+    readonly proposedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResourceBudget'
+     */
+    readonly resourceBudget: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface DeploymentPlan extends $ObjectTypeDefinition {
     strictProps: DeploymentPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeploymentPlan';
-    description: 'A proposed deployment plan specifying robot fleet assignments, timeline, and resource allocation for a construction phase.';
+    description: 'Proposed deployment plan linking a site survey to construction orchestration parameters and resource allocation.';
     displayName: 'Deployment Plan';
     icon: {
       type: 'blueprint';
@@ -155,19 +176,25 @@ export interface DeploymentPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       constructionRecords: $ObjectMetadata.Link<ConstructionRecord, true>;
-      sourceSurvey: $ObjectMetadata.Link<SiteSurvey, false>;
+      supportingSiteSurvey: $ObjectMetadata.Link<SiteSurvey, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +234,45 @@ export interface DeploymentPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlanApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      planApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanVersion'
+       *   display name: 'PlanName'
        */
-      planVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      planName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProportionalityScore'
+       *   display name: 'PlanningAgentId'
        */
-      proportionalityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      planningAgentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedStartDate'
+       *   display name: 'ProportionalityCheckPassed'
        */
-      proposedStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      proportionalityCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotFleetId'
+       *   display name: 'ProposedTimestamp'
        */
-      robotFleetId: $PropertyDef<'string', 'nullable', 'single'>;
+      proposedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResourceBudget'
+       */
+      resourceBudget: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
